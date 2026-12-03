@@ -2,6 +2,20 @@
 
 Study Planner is a Python command-line project for planning study time around assignment deadlines.
 
+## Install from GitHub
+
+With Python 3.12 or later and uv installed, run these commands in a terminal. The first two commands create a folder for trying Study Planner. If you already have a uv project, start with the uv add command.
+
+~~~powershell
+mkdir study-planner-demo
+cd study-planner-demo
+uv init --python 3.12
+uv add "git+https://github.com/NathanSu-afk/study-planner.git"
+uv run study-planner --help
+~~~
+
+After installation, pass the paths to your own JSON files to the list or plan command. The [sample files](https://github.com/NathanSu-afk/study-planner/tree/main/examples) are available on GitHub. The commands below that use the examples folder assume you are running from a clone of the repository.
+
 ## Usage
 
 From the project folder, run these commands with Python 3.12 or later and uv installed.
