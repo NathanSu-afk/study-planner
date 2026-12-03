@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #132640;
+      --ink: #182c46;
+      --muted: #4a5e75;
+      --blue: #234f9b;
+      --line: #d7e1ed;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #edf3f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #6093ea; outline-offset: 4px; }
+    h1, h2 { margin: 0; line-height: 1.12; letter-spacing: -.04em; }
+    h1 { font-size: clamp(2.7rem, 7vw, 4.5rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    p { margin: .8rem 0 0; }
+    .wrap { width: min(100% - 2rem, 69rem); margin-inline: auto; }
+    .hero {
+      background: radial-gradient(ellipse at 85% 10%, #294e7d, transparent 60%), var(--navy);
+      color: #fff;
+      padding: 1.2rem 0 3.75rem;
+    }
+    .hero nav { display: flex; justify-content: flex-end; }
+    .hero nav a { color: #eaf2fd; font-weight: 600; }
+    .hero h1 { margin-top: 1.7rem; }
+    .hero p { max-width: 37rem; color: #dce8f9; font-size: 1.1rem; }
+    .jump {
+      display: inline-block;
+      margin-top: 1.45rem;
+      padding: .55rem 1rem;
+      border-radius: .5rem;
+      background: #e0edff;
+      color: #183a70;
+      font-weight: 700;
+    }
+    main { padding-block: 1.4rem 2.5rem; }
+    .grid { display: grid; grid-template-columns: 1.04fr 1fr; gap: 1rem; }
+    section {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+    }
+    section p { color: var(--muted); }
+    .personal { margin-top: 1rem; }
+    pre {
+      padding: .9rem 1rem;
+      border-radius: .5rem;
+      margin: .9rem 0 0;
+      background: var(--navy);
+      color: #edf5ff;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+    }
+    code { font-family: Consolas, "Courier New", monospace; font-size: .92em; }
+    table { width: 100%; margin-top: .8rem; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: .42rem .4rem; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 650; }
+    th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+    .shortfall {
+      margin-top: .95rem;
+      padding: .65rem .8rem;
+      border-left: 4px solid #a55714;
+      border-radius: .25rem;
+      background: #fff3df;
+      color: #713708;
+    }
+    footer { padding-bottom: 1.6rem; }
+    @media (max-width: 54rem) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-bottom: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav aria-label="Project links"><a href="https://github.com/NathanSu-afk/study-planner">View on GitHub</a></nav>
+      <h1>Study Planner</h1>
+      <p>Turn your homework deadlines and available study time into a seven-day schedule. It prioritizes earlier deadlines, splits longer assignments across days, and flags work that cannot fit by its due date.</p>
+      <a class="jump" href="#quick-start">Try the sample</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <section id="quick-start" aria-labelledby="quick-start-title">
+        <h2 id="quick-start-title">Quick start</h2>
+        <p>With Git, Python 3.12 or later, and uv installed, run these commands in a terminal.</p>
+        <pre><code>git clone https://github.com/NathanSu-afk/study-planner.git
+cd study-planner
+uv run study-planner plan examples/assignments.json examples/availability.json --start 2026-12-02</code></pre>
+        <p>The fixed start date keeps the example reproducible. To see just the deadlines, run:</p>
+        <pre><code>uv run study-planner list examples/assignments.json</code></pre>
+      </section>
+      <section aria-labelledby="schedule-title">
+        <h2 id="schedule-title">Example schedule</h2>
+        <p>Study blocks for December 2–8, 2026.</p>
+        <table aria-label="Example study blocks">
+          <thead><tr><th scope="col">Day</th><th scope="col">Assignment</th><th scope="col">Minutes</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 2</td><td>History reading</td><td>45</td></tr>
+            <tr><td>Dec 2</td><td>Data science lab</td><td>15</td></tr>
+            <tr><td>Dec 3</td><td>Data science lab</td><td>60</td></tr>
+            <tr><td>Dec 4</td><td>Data science lab</td><td>60</td></tr>
+            <tr><td>Dec 6</td><td>Statistics problem set</td><td>90</td></tr>
+          </tbody>
+        </table>
+        <p class="shortfall"><strong>Deadline shortfall</strong> · The plan schedules 135 minutes for the data science lab, leaving 105 more minutes to fit in by Dec 4.</p>
+      </section>
+    </div>
+    <section class="personal" aria-labelledby="personal-title">
+      <h2 id="personal-title">Use your own assignments</h2>
+      <p>Copy the two example JSON files. For each assignment, enter a title, a due date in YYYY-MM-DD format, and the estimated minutes remaining. In the availability file, enter how many minutes you can study on each date. Dates you omit have zero available minutes.</p>
+      <pre><code>uv run study-planner plan my-assignments.json my-availability.json</code></pre>
+      <p>The plan starts today unless you choose a different date with <code>--start</code>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/NathanSu-afk/study-planner#install-from-github">Install from GitHub</a></footer>
+</body>
+</html>
